@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+.venv/
+.env
+config.json
+marcas.json
+datos/
+resumen/
+plan/
+salida/
+garmin-bearer*.json
+*.fit
+*.zip
