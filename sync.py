@@ -15,6 +15,7 @@ import csv
 import json
 import os
 import sys
+import tempfile
 import time
 from datetime import date, timedelta
 from pathlib import Path
@@ -66,7 +67,7 @@ def cliente() -> GarminPersonalApiClient:
     clave = os.environ.get("GARMIN_PERSONAL_API_KEY", "").strip()
     if not clave:
         raise RuntimeError("falta el secreto GARMIN_PERSONAL_API_KEY")
-    cache = Path(os.environ.get("RUNNER_TEMP") or "/tmp") / "garmin-bearer.json"
+    cache = Path(os.environ.get("RUNNER_TEMP") or tempfile.gettempdir()) / "garmin-bearer.json"
     ultimo = ""
     for intento in range(4):
         try:
