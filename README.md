@@ -1,6 +1,6 @@
 # Garmin Personal Sync
 
-![Python](https://img.shields.io/badge/Python-3.12%2B-3776AB?logo=python&logoColor=white) ![Licencia MIT](https://img.shields.io/badge/licencia-MIT-green) ![Privacidad](https://img.shields.io/badge/privacidad-local--first-0e7490) ![Datos](https://img.shields.io/badge/datos-solo%20tuyos-blue)
+![Python](https://img.shields.io/badge/Python-3.12%2B-3776AB?logo=python&logoColor=white) ![Licencia Apache-2.0](https://img.shields.io/badge/licencia-Apache--2.0-green) ![Privacidad](https://img.shields.io/badge/privacidad-local--first-0e7490) ![Datos](https://img.shields.io/badge/datos-solo%20tuyos-blue)
 
 **Tus datos de Garmin, en tu ordenador y en Markdown.** Sin publicar salud, rutas ni rutinas.
 
@@ -71,7 +71,7 @@ Proyecto personal abierto para reutilización y mejora. No está afiliado a Garm
 
 ## Licencia
 
-MIT. Consulta [LICENSE](LICENSE).
+Apache-2.0. Consulta [LICENSE](LICENSE).
 
 ## Quickstart Windows (PowerShell)
 
