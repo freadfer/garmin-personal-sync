@@ -1,5 +1,16 @@
 # Garmin Personal Sync
 
+![Python](https://img.shields.io/badge/Python-3.12%2B-3776AB?logo=python&logoColor=white) ![Licencia MIT](https://img.shields.io/badge/licencia-MIT-green) ![Privacidad](https://img.shields.io/badge/privacidad-local--first-0e7490) ![Datos](https://img.shields.io/badge/datos-solo%20tuyos-blue)
+
+**Tus datos de Garmin, en tu ordenador y en Markdown.** Sin publicar salud, rutas ni rutinas.
+
+| Entrada | Salida local | Para qué |
+|---|---|---|
+| API personal Garmin | `resumen/ULTIMO.md` | Ver dos semanas de un vistazo |
+| Actividades + FIT | fichas por actividad | Ritmos, pulso, zonas y deriva |
+| Salud diaria | JSON mensual | Sueño, VFC, Body Battery y pasos |
+
+
 Herramienta en Python para descargar **tus propios datos** de Garmin mediante la API personal oficial y convertirlos en resúmenes locales fáciles de leer: actividades, archivos FIT, sueño, variabilidad de la frecuencia cardíaca, frecuencia cardíaca en reposo, Body Battery, estrés, pasos, VO2máx y peso.
 
 > **Privacidad primero:** este repositorio contiene solo código. No contiene datos de ninguna persona. Los datos descargados (`datos/`, `resumen/`, `config.json`) están excluidos por `.gitignore` y **no deben subirse a un repositorio público**: incluyen salud, rutas GPS y rutinas diarias.
@@ -61,3 +72,38 @@ Proyecto personal abierto para reutilización y mejora. No está afiliado a Garm
 ## Licencia
 
 MIT. Consulta [LICENSE](LICENSE).
+
+## Quickstart Windows (PowerShell)
+
+```powershell
+py -m venv .venv
+.\.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+Copy-Item examples\config.example.json config.json
+$env:GARMIN_PERSONAL_API_KEY = "tu-clave-personal"
+python sync.py
+```
+
+Si PowerShell bloquea la activación, usa `Set-ExecutionPolicy -Scope Process Bypass` solo en esa ventana.
+
+## Ejemplo sintético
+
+Ver [examples/salida-sintetica.md](examples/salida-sintetica.md): cifras inventadas, sin persona, lugar ni ruta.
+
+## FAQ
+
+**¿Sube mis datos a algún servidor?** No por diseño: descarga de Garmin y escribe en local. Si automatizas con Actions, hazlo en repo privado.
+
+**¿Sirve para otra persona?** Solo con su propia clave y consentimiento. No compartas claves.
+
+**¿Es consejo médico/de entrenamiento?** No. Resume datos; umbrales son configuración tuya.
+
+**¿Qué pasa si Garmin cambia la API?** Puede romperse; revisa releases y no dependas de esto para salud crítica.
+
+## Roadmap
+
+- [ ] Instalable con `pipx` y comando `garmin-sync`.
+- [ ] Modo `--dry-run` y `--solo-resumen`.
+- [ ] Exportación CSV/Parquet opcional.
+- [ ] Tests con FIT sintético.
+- [ ] Panel local opcional sin nube.
