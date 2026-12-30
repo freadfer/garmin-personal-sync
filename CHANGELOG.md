@@ -1,6 +1,9 @@
 # Changelog
 
-## Sin publicar
+## v0.3.0
+
+- Opciones `--dias`, `--solo-resumen` y `--help`.
+- README ordenado: primero qué obtienes y cómo se instala, también en Windows.
 
 - Windows: se instala `tzdata` y la caché del acceso usa la carpeta temporal del sistema.
 - Tests del recorte de rutas y del arranque sin clave, también en Windows.

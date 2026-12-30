@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Descarga datos propios de Garmin (API personal oficial) y los deja resumidos en local.
 
-Lo ejecuta GitHub Actions varias veces al día y cuando se lanza a mano. Escribe:
+Se lanza a mano con `python sync.py`. Escribe:
   resumen/ULTIMO.md               resumen corto de las últimas dos semanas
   resumen/actividades/AAAA/*.md   una ficha por actividad
   datos/actividades.json          índice de todas las actividades
@@ -11,6 +11,7 @@ Lo ejecuta GitHub Actions varias veces al día y cuando se lanza a mano. Escribe
 """
 from __future__ import annotations
 
+import argparse
 import csv
 import json
 import os
@@ -313,12 +314,27 @@ def escribir_indice(indice: dict) -> list[dict]:
     return lista
 
 
-def main() -> int:
+def leer_opciones(argv: list[str] | None = None) -> argparse.Namespace:
+    p = argparse.ArgumentParser(prog="sync.py", description="Descarga tus datos de Garmin y los resume en tu ordenador.")
+    p.add_argument("--dias", type=int, help="días hacia atrás que se revisan (por defecto, los de config.json)")
+    p.add_argument("--solo-resumen", action="store_true",
+                   help="rehace ULTIMO.md, app.json y los índices con lo ya descargado, sin conectar con Garmin")
+    op = p.parse_args(argv)
+    if op.dias is not None and op.dias < 1:
+        p.error("--dias debe ser 1 o más")
+    return op
+
+
+def main(argv: list[str] | None = None) -> int:
+    op = leer_opciones(argv)
+    if op.solo_resumen and not INDICE.exists():
+        print("Todavía no hay datos descargados: ejecuta antes python sync.py")
+        return 1
     ahora = ahora_madrid()
     hoy = ahora.date()
     estado = cargar(ESTADO, {})
     primera = not estado.get("ultima")
-    dias = int(os.environ.get("DIAS") or 0) or (CONF["dias_primera_vez"] if primera else CONF["dias_normal"])
+    dias = op.dias or int(os.environ.get("DIAS") or 0) or (CONF["dias_primera_vez"] if primera else CONF["dias_normal"])
     desde = hoy - timedelta(days=dias)
     api = Registro()
     avisos: list[str] = []
@@ -327,7 +343,7 @@ def main() -> int:
 
     transitorio = False
     try:
-        c = cliente()
+        c = None if op.solo_resumen else cliente()
     except HttpError as e:
         avisos.append(f"Garmin ha rechazado la clave personal (HTTP {e.status_code}): seguramente ha caducado o se borró. "
                       "Crea otra en connect.garmin.com/app/settings/personalApiToken y pégala en GitHub, en "
@@ -408,7 +424,7 @@ def main() -> int:
     print(f"Actividades en el índice: {len(lista)} · días de salud: {len(salud_todo)} · fallos: {len(api.fallos)}")
     for a in avisos:
         print("AVISO:", a)
-    return 1 if c is None and not transitorio else 0
+    return 1 if c is None and not transitorio and not op.solo_resumen else 0
 
 
 if __name__ == "__main__":

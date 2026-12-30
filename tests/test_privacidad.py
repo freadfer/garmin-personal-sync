@@ -45,7 +45,7 @@ class TestSinClave(unittest.TestCase):
             entorno = {k: v for k, v in os.environ.items() if k != "GARMIN_PERSONAL_API_KEY"}
             with rutas, mock.patch.object(trazos, "CACHE", datos / "trazos.json"), \
                     mock.patch.dict(os.environ, entorno, clear=True), contextlib.redirect_stdout(io.StringIO()):
-                self.assertEqual(sync.main(), 1)
+                self.assertEqual(sync.main([]), 1)
             self.assertIn("GARMIN_PERSONAL_API_KEY", (raiz / "resumen" / "ULTIMO.md").read_text(encoding="utf-8"))
 
 
