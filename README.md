@@ -109,3 +109,8 @@ Proyecto personal abierto para reutilización y mejora. No está afiliado a Garm
 ## Licencia
 
 Apache-2.0. Consulta [LICENSE](LICENSE).
+
+## Contribuir / Contributing
+
+**Good first issues:** busca la etiqueta `good first issue`. Titular en inglés y detalle en español. Sin datos reales de salud, rutas ni rutinas: solo ejemplos sintéticos.
+
